@@ -1,0 +1,46 @@
+[
+  {
+    "id": "65853bf8-b451-4a62-9283-083ecfb22088",
+    "userId": 1,
+    "documentDate": "2026-12-02T00:00:00Z",
+    "voucherNo": "12",
+    "narration": "sher ka narration",
+    "roomNumber": "room201",
+    "createdAt": "2026-12-02T09:14:32.559588Z",
+    "rows": [
+      {
+        "id": "8c420b94-b22b-46b4-977e-ad87b1750bc5",
+        "salesManagementDataId": "65853bf8-b451-4a62-9283-083ecfb22088",
+        "lineNo": 1,
+        "itemDetail": "Advanced Router Rechargeable",
+        "qty": 12.000,
+        "uom": "dozen",
+        "rate": 11.0000,
+        "amount": 132.0000000
+      }
+    ],
+    "grandTotal": 132.0000000
+  },
+  {
+    "id": "9fe120ee-54a7-4ad9-8893-5ea996cb1362",
+    "userId": 1,
+    "documentDate": "2026-12-02T00:00:00Z",
+    "voucherNo": "12",
+    "narration": "sher ka narration",
+    "roomNumber": "room201",
+    "createdAt": "2026-12-02T09:13:26.559056Z",
+    "rows": [
+      {
+        "id": "1ba894a9-01ef-427f-93b0-b1e37b1c7525",
+        "salesManagementDataId": "9fe120ee-54a7-4ad9-8893-5ea996cb1362",
+        "lineNo": 1,
+        "itemDetail": "Smart Blender Cooker",
+        "qty": 113.000,
+        "uom": "per piece",
+        "rate": 111.0000,
+        "amount": 12543.0000000
+      }
+    ],
+    "grandTotal": 12543.0000000
+  }
+]

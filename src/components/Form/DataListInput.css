@@ -1,0 +1,15 @@
+.search-select-main-div{
+    font-family: 'Roboto';
+    width: 100%;
+}
+
+.search-select-main-div p{
+    margin-bottom: 3px;
+    padding-left: 2px ;
+    height: 20px;
+    width: 100%;
+}
+
+.Select-Class{
+    width: 100%;
+}

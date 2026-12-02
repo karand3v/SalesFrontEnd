@@ -1,0 +1,91 @@
+table {
+  margin: 14px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: aliceblue;
+  border-radius: 10px;
+}
+
+th,
+td {
+  padding: 5px;
+  text-align: center;
+  border-right: 1px solid black;
+  border-bottom: 1px solid black;
+  position: relative;
+}
+
+th {
+  border-top: 1px solid black;
+}
+
+th:first-child,
+td:first-child {
+  border-left: 1px solid black;
+}
+
+/* Round the 4 Outer Corners */
+thead tr:first-child th:first-child {
+  border-top-left-radius: 10px;
+}
+
+thead tr:first-child th:last-child {
+  border-top-right-radius: 10px;
+}
+
+tfoot tr:last-child td:first-child {
+  border-bottom-left-radius: 10px;
+}
+
+tfoot tr:last-child td:last-child {
+  border-bottom-right-radius: 10px;
+}
+
+/* Column Widths */
+th:nth-child(2),
+td:nth-child(2) {
+  width: 150px;
+}
+
+
+.ClearButton {
+  height: 30px;
+  border-radius: 10px;
+  border: 1px solid black;
+  background-color: antiquewhite;
+  width: 40px;
+}
+
+.ClearButton:hover {
+  background-color: rgb(184, 183, 182);
+  color: white;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 12px 24px -4px rgba(0, 0, 0, 0.08);
+}
+
+.submitButton{
+   height: 30px;
+  border-radius: 10px;
+  border: 1px solid black;
+  background-color: antiquewhite;
+  width: 40px;
+}
+
+
+.submitButton:hover {
+  background-color: rgb(184, 183, 182);
+  color: white;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 12px 24px -4px rgba(0, 0, 0, 0.08);
+}
+
+
+@media ( min-width : 920px ){
+  .cashForm{
+    display: hidden;
+  }
+}

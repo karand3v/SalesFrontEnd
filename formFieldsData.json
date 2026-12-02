@@ -1,0 +1,40 @@
+{
+    "FormDataObject": {
+        "formData-1": [
+            {
+                "value": "room201",
+                "label": "Room 201"
+            },
+            {
+                "value": "room202",
+                "label": "Room 202"
+            },
+            {
+                "value": "room203",
+                "label": "Room 203"
+            }
+        ],
+        "formData-2": [
+            {
+                "value": "standard",
+                "label": "Standard Order"
+            },
+            {
+                "value": "special",
+                "label": "Special Order"
+            },
+            {
+                "value": "bulk",
+                "label": "Bulk Order"
+            },
+            {
+                "value": "rush",
+                "label": "Rush Order"
+            },
+            {
+                "value": "Journal",
+                "label": "Journal Order"
+            }
+        ]
+    }
+}

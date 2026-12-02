@@ -1,0 +1,22 @@
+{
+  "userId": "a1b2c3d4-e5f6-7890-abcd-123456789012",
+  "documentDate": "2026-12-01T00:00:00",
+  "voucherNo": "SALE-001",
+  "narration": "Sales to ABC Company",
+  "rows": [
+    {
+      "lineNo": 1,
+      "itemDetail": "Laptop",
+      "qty": 2,
+      "uom": "PCS",
+      "rate": 50000
+    },
+    {
+      "lineNo": 2,
+      "itemDetail": "Wireless Mouse",
+      "qty": 5,
+      "uom": "PCS",
+      "rate": 500
+    }
+  ]
+}
