@@ -6,7 +6,9 @@ const Footer = () => {
 
   useEffect(() => {
     const timerId = setInterval(() => {
+      
       setDate(new Date())
+
     }, 1000);
 
     // return clearInterval(timerId);

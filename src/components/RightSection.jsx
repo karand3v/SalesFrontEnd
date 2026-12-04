@@ -1,10 +1,13 @@
 import { IoSaveOutline } from "react-icons/io5";
-
+import { useState, useEffect } from "react";
 import "./RightSection.css";
 import DataListInput from "./Form/DataListInput";
 import InputText from "./Form/InputText";
 import productData from "../../productsData.json";
 import UnitOfMeasurement from "../../UnitOfMeasurement.json";
+
+
+
 
 const RightSection = ({
     rows,
@@ -14,6 +17,39 @@ const RightSection = ({
     onClearRows,
     onSave,
 }) => {
+
+
+
+
+    const [productsData, setProductsData] = useState([]);
+
+    useEffect( () => {
+        async function featchProductsData() {
+            try {
+                const response = await fetch('https://localhost:44336/api/SalesReportManagement');
+                const data = await response.json();
+                setProductsData(data);
+                console.log(data);
+            } catch (err) {
+                console.error("error while fetching products data : ", err.message);
+            }
+        }
+
+        featchProductsData();
+
+    }, []);
+
+    if( productsData.length === 0 ) {
+        return <div>Loading products data...</div>;
+    }
+
+    const transoformedData = productsData.reduce(( acc , prod )=>{
+        const sherKaData = prod.productName;
+        return [...acc, sherKaData];
+    } , new Array());
+
+    console.log(transoformedData);
+
     const grandTotal = rows.reduce((sum, row) => {
         const qty = Number(row.qty) || 0;
         const rate = Number(row.rate) || 0;
@@ -44,7 +80,7 @@ const RightSection = ({
                                     <td>{index + 1}.</td>
                                     <td>
                                         <DataListInput
-                                            options={productData.products}
+                                            options={transoformedData}
                                             value={row.itemDetail}
                                             onChange={(value) => onRowChange(row.id, "itemDetail", value)}
                                         />

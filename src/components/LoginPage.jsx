@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./LoginPage.css";
+import { useNavigate } from "react-router-dom";
 // import InputText from "./Form/InputText.jsx";
 const LoginPage = ({ isLoggedIn, setIsLoggedIn }) => {
     const [loginFormData, setLoginFormData] = useState({
@@ -7,11 +8,18 @@ const LoginPage = ({ isLoggedIn, setIsLoggedIn }) => {
         password: ""
     });
 
+    const navigate = useNavigate();
+    useEffect(() => {
+        console.log(isLoggedIn);
+        if (isLoggedIn) {
+            navigate("/", { replace: true });
+        }
+    }, [isLoggedIn]);
 
-    async function LoginSubmitHandlet(e) {
+    async function LoginSubmitHandler(e) {
         e.preventDefault();
         const formData = new FormData(e.target);
-        const userId = Number(formData.get("userId"));
+        const userId = (formData.get("userId"));
         const password = formData.get("password");
         const LoginData = {
             userId: userId,
@@ -25,16 +33,20 @@ const LoginPage = ({ isLoggedIn, setIsLoggedIn }) => {
                 },
                 body: JSON.stringify(LoginData)
             });
+
+            console.log(response);
             if (response.ok) {
                 console.log("Login successful");
                 setIsLoggedIn(true);
+                navigate("/", { replace: true });
+                localStorage.setItem("isLoggedIn", 'yes');
+            } else {
+                console.log("Wrong Password");
             }
         }
         catch (error) {
-            console.log("Error occurred while logging in:", error);
+            console.error("Error while logging in:", error);
         }
-
-
     }
     return (
         <div className="login-container">
@@ -43,8 +55,8 @@ const LoginPage = ({ isLoggedIn, setIsLoggedIn }) => {
                     <h2> Login / Sign Up </h2>
                 </div>
                 <div>
-                    <form onSubmit={LoginSubmitHandlet}>
-                        <input name="userId" placeholder="User ID" type="number" value={loginFormData.userId} onChange={(e) => setLoginFormData({ ...loginFormData, userId: e.target.value })} />
+                    <form onSubmit={LoginSubmitHandler}>
+                        <input name="userId" placeholder="UserName" type="text" value={loginFormData.userId} onChange={(e) => setLoginFormData({ ...loginFormData, userId: e.target.value })} />
                         <input name="password" placeholder="Password" type="password" value={loginFormData.password} onChange={(e) => setLoginFormData({ ...loginFormData, password: e.target.value })} />
                         <button type="submit" className="login-button"> Login </button>
                     </form>

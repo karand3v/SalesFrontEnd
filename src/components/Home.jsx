@@ -123,7 +123,7 @@ const Home = () => {
                 <MainBody
                     formData={formData}
                     onFieldChange={handleFieldChange}
-                />
+                />    
                 <RightSection
                     rows={formData.rows}
                     onRowChange={handleRowChange}
