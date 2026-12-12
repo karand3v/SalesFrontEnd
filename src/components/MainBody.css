@@ -5,5 +5,20 @@
     border: 1px solid black;
     height: fit-content;
     border-radius: 10px;
+    animation: bottomToTop 0.6s ease-out forwards;
+}
+/* animation: bottomToTop 0.6s ease-out forwards; */
+@keyframes bottomToTop{
+    0%{
+        transform: translateY(100px);
+        opacity: 0%;
+    }
+    100%{
+        transform: translateY(0px);
+        opacity: 1;
+    }
 }
 
+.display-none{
+    display: none;    
+}

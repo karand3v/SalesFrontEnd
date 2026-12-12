@@ -1,0 +1,270 @@
+.main-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-color: #1a1a1a;
+    overflow: hidden;
+}
+
+
+.signup-container {
+    /* z-index: 3; */
+    /* background-color: red; */
+    background-color: rgb(94, 60, 89);
+    width: 17rem;
+    height: 24rem;
+    border-radius: 10px;
+    opacity: 60%;
+    border: 3px inset rgba(137, 135, 135, 0.374);
+    /* border : transparent white ; */
+}
+
+
+.signup-form input {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 5px;
+    border-radius: 4px;
+    border: none;
+    width: 88%;
+    padding-left: 10px;
+    font-family: Agrave Pro;
+}
+
+.signup-form>input:focus {
+    border: none;
+    outline: none;
+}
+
+.signup-form>button {
+    border-radius: 3px;
+    width: 15em;
+    height: 1.8rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0s;
+    font-family: BBH Bogle;
+    letter-spacing: 1px;
+    margin: 12px;
+}
+
+
+
+.signup-form>button:hover {
+    background-color: rgb(160, 160, 160);
+    color: white;
+}
+
+.signup-form>button:active {
+    background-color: transparent;
+    color: white;
+}
+
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    /* background-color: #62265d; */
+    align-items: center;
+    gap: 2px;
+}
+
+.signup-form>label {
+    align-self: start;
+    margin-left: 1rem;
+    color: white;
+    font-family: "Roboto";
+}
+
+.signup-container-heading {
+    font-family: sans-serif;
+    margin: 10px;
+    margin-left: 20px;
+    text-align: center;
+    letter-spacing: 1px;
+    display: block;
+    color: white;
+    text-align: left;
+}
+
+.alternate-sign-up-div {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.alternate-sign-up-div>img {
+    height: 2rem;
+    opacity: 100%;
+    cursor: pointer;
+}
+
+
+
+.background-blur-circle {
+    position: absolute;
+    background: linear-gradient(217deg, #16446c, rgba(255, 0, 0, 0) 70.71%),
+        linear-gradient(127deg, #006867, rgba(0, 255, 0, 0) 70.71%),
+        linear-gradient(336deg, #62265d, rgba(0, 0, 255, 0) 70.71%);
+    border-radius: 50%;
+    font-size: 250px;
+    height: 1em;
+    width: 1em;
+    filter: blur(50px);
+    left: 0px;
+    animation: colorCycle 13s ease-in-out infinite alternate;
+    /* z-index: 0; */
+    /* animation: colorCycle 6s steps(1, end) infinite alternate; */
+}
+
+.background-blur-circle-second {
+    position: absolute;
+    background: linear-gradient(217deg, #16446c, rgba(255, 0, 0, 0) 70.71%),
+        linear-gradient(127deg, #006867, rgba(0, 255, 0, 0) 70.71%),
+        linear-gradient(336deg, #62265d, rgba(0, 0, 255, 0) 70.71%);
+    border-radius: 50%;
+    font-size: 250px;
+    height: 1em;
+    width: 1em;
+    filter: blur(50px);
+    left: 0px;
+    animation: colorCycleReverse 13s ease-in-out infinite alternate;
+    /* z-index: 0; */
+    /* animation: colorCycle 6s steps(1, end) infinite alternate; */
+}
+
+.password-inner-div {
+    display: flex;
+    width: 100%;
+    position: relative;
+}
+
+.show-pass-div {
+    position: absolute;
+}
+
+.password-div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.difference-signup-division {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.difference-line {
+    width: 30%;
+    height: 2px;
+    background-color: rgb(161, 92, 179);
+    justify-self: center;
+}
+
+
+@keyframes colorCycle {
+    0% {
+        background: linear-gradient(217deg, #16446c, rgba(255, 0, 0, 0) 70.71%),
+            linear-gradient(127deg, #006867, rgba(0, 255, 0, 0) 70.71%),
+            linear-gradient(336deg, #62265d, rgba(0, 0, 255, 0) 70.71%);
+        transform: translateX(5vw);
+        transform: translateY(1vh);
+    }
+
+    50% {
+        background: linear-gradient(217deg, #67a6dc, rgba(255, 0, 0, 0) 70.71%),
+            linear-gradient(127deg, #47ca88, rgba(0, 255, 0, 0) 70.71%),
+            linear-gradient(336deg, #fe75f3, rgba(0, 0, 255, 0) 70.71%);
+        transform: translateX(65vw);
+        transform: translateY(30vw);
+        /* transform: translateY(10vh); */
+    }
+
+    100% {
+        background: linear-gradient(217deg, #d1d554, rgba(255, 0, 0, 0) 70.71%),
+            linear-gradient(127deg, #ea718f, rgba(0, 255, 0, 0) 70.71%),
+            linear-gradient(336deg, #805ff7, rgba(0, 0, 255, 0) 70.71%);
+        transform: translateX(calc(95vw - 220px));
+        /* transform: translateY(calc(9vh - 220px)); */
+    }
+}
+
+@keyframes colorCycleReverse {
+    0% {
+        background: linear-gradient(217deg, #16446c, rgba(255, 0, 0, 0) 70.71%),
+            linear-gradient(127deg, #006867, rgba(0, 255, 0, 0) 70.71%),
+            linear-gradient(336deg, #62265d, rgba(0, 0, 255, 0) 70.71%);
+        transform: translateX(calc((95vw - 220px)));
+    }
+
+    50% {
+        background: linear-gradient(217deg, #67a6dc, rgba(255, 0, 0, 0) 70.71%),
+            linear-gradient(127deg, #47ca88, rgba(0, 255, 0, 0) 70.71%),
+            linear-gradient(336deg, #fe75f3, rgba(0, 0, 255, 0) 70.71%);
+        transform: translateX(65vw);
+        transform: translateY(-20vw);
+        /* transform: translateY(10vh); */
+    }
+
+    100% {
+        background: linear-gradient(217deg, #d1d554, rgba(255, 0, 0, 0) 70.71%),
+            linear-gradient(127deg, #ea718f, rgba(0, 255, 0, 0) 70.71%),
+            linear-gradient(336deg, #805ff7, rgba(0, 0, 255, 0) 70.71%);
+
+        /* transform: translateY(calc(9vh - 220px)); */
+        transform: translateX(5vw);
+        transform: translateY(1vh);
+    }
+}
+
+
+
+
+.signup-container>p {
+    color: white;
+    font-family: "Titillium Web";
+    font-size: small;
+    font-weight: 100;
+    margin-left: 2.2rem;
+    margin-top: 15px;
+}
+
+.Login-link {
+    color: rgb(160, 170, 250);
+    font-family: "Titillium Web";
+    text-decoration: none;
+}
+/* x`x` */
+
+.password-inner-div > input {
+    margin-left: 16px;
+}
+
+.password-div > label {
+    align-self: start;
+    margin-left: 16px;
+    color: white;
+    font-family: "Roboto";
+}
+
+.password-inner-div > div {
+    right: 1.4rem;
+    top:0.4rem;
+}
+
+.invalid{
+    color:rgb(255, 22, 22);
+    font-family: "Roboto";
+    align-self: start;
+    margin-left : 16px;
+    font-size: small;
+    z-index: 3;
+    opacity: 100%;
+}

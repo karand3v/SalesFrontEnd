@@ -1,0 +1,12 @@
+.context-menu-container{
+    display: none;
+    flex-direction: column;
+    width: 80px;
+    height: 50px;
+    position: absolute;
+    z-index:10;
+}
+
+.context-menu-container > button {
+    height: 100%;
+}

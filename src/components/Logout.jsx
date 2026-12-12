@@ -4,12 +4,17 @@ import { useNavigate } from 'react-router-dom';
 const Logout = () => {
     const navigate = useNavigate();
     useEffect(() => {
-        localStorage.setItem("isLoggedIn", 'no');
+        const user = localStorage.getItem("isLoggedIn");
+        const userLoginInfo = JSON.parse(user)
+        userLoginInfo.isLoggedIn = false;
+        localStorage.removeItem("isLoggedIn");
+        localStorage.setItem("isLoggedIn" , JSON.stringify(userLoginInfo));
         navigate("/" , {
             replace : true
         });
-        location.reload();
+        window.location.replace("/");
     }, []);
+
     return (
         <div>Logging You Out hehehehehehehehhehe........</div>
     )

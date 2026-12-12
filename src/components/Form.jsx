@@ -1,12 +1,13 @@
 import "./Form.css";
 import DataListInput from './Form/DataListInput';
 import formFieldsData from "../../formFieldsData.json"
+import { useState } from "react";
 
-const Form = ({ formData, onFieldChange }) => {
+const Form = ({ formData, onFieldChange , generateVouherId }) => {
   const locationOptions = formFieldsData.FormDataObject["formData-1"].map((item) => item.value);
   const orderTypeOptions = formFieldsData.FormDataObject["formData-2"].map((item) => item.value);
 
-  return (
+  return ( 
     <div className="Form-Div">
       <form className='form-data-class' onSubmit={(event) => event.preventDefault()}>
         <div className="form-section-1">
@@ -14,15 +15,16 @@ const Form = ({ formData, onFieldChange }) => {
             type="text" 
             placeholder='User ID (GUID)*' 
             aria-label="User ID (GUID)"
-            className="input-form-left-section" 
+            className="input-form-left-section userID" 
             value={formData.userId}
             onChange={(event) => onFieldChange("userId", event.target.value)}
+            readOnly
           />
           <input 
-            type="date" 
+            type="text" 
             className='input-date' 
             value={formData.date}
-            onChange={(event) => onFieldChange("date", event.target.value)}
+            readOnly
           />
         </div>
         <div className='form-section-1'>
@@ -31,7 +33,8 @@ const Form = ({ formData, onFieldChange }) => {
             placeholder='Voucher No. *' 
             className="input-form-left-section" 
             value={formData.voucherNo}
-            onChange={(event) => onFieldChange("voucherNo", event.target.value)}
+            // onChange={(event) => onFieldChange("voucherNo", event.target.value)}
+            readOnly
           />
           <DataListInput
             options={locationOptions}

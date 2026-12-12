@@ -1,0 +1,112 @@
+.add-product-main-container{
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+    /* overflow: hidden; */
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    /* overflow-x: hidden; */
+}
+
+.all-products-table{
+    width: 99%;
+}
+
+.AddProductForm{
+    display : flex;
+    flex-direction : column;
+    width: 400px;
+    height:max-content;
+    padding: 10px;
+    gap: 3px;
+    background-color: rgb(255, 222, 250);
+    border-radius: 10px;
+    /* align-self: start; */
+    margin-left: 10px;
+    border: 1px dashed ;
+}
+
+.AddProductForm > input{
+    height: 2rem;
+    border-radius: 6px;
+    border : 1px dashed black;
+    padding: 4px;
+}
+
+.AddProductForm > button {
+    width: 12rem;
+    height: 2rem;
+    align-self: center;
+}
+
+.all-Listing-Table{
+    width: 98%;
+}
+
+.below-div{
+    width: 100%;
+    display : flex;
+    justify-content: start;
+    align-items: center;
+}
+
+
+
+
+
+.add-product-main-container{
+    animation : leftToRight 0.6s ease-out forwards;
+    width:100vw;
+    height: calc(100vh + 100px);
+    box-sizing: border-box;
+}
+
+
+
+@keyframes leftToRight{
+    0%{
+        transform: translateX(-100px);
+        opacity: 0%;
+    }
+    100%{
+        transform: translateX(0px);
+        opacity: 1;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -32,3 +32,16 @@
     padding: 3px;
     width: 90%;
 }
+
+
+.userID:focus{
+      outline: none;
+  box-shadow: none;
+  caret-color: transparent;
+  cursor: default;
+    /* color: red; */
+}
+
+.input-date{
+    padding: 10px;
+}
