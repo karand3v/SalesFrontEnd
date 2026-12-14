@@ -2,9 +2,10 @@
     display: flex;
     /* background-color: rgb(227, 224, 224); */
     position: relative;
-    width: 100vw;
-    height: 100vh;
-    overflow-x: hidden;
+    width: 100%;
+    /* min-height: 60vh; */
+    flex: 1;
+    overflow-y: scroll;
 }
 
 
@@ -72,11 +73,11 @@
     100%{
         transform: translateX(0px);
         opacity: 1;
-    }
+    }   
 }
 .home {
     height: 100vh;
-    width: 100vw;
+    width: 100%;
     display: flex; 
     flex-direction: column;
 }

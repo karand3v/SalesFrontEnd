@@ -31,11 +31,29 @@ const createEmptyRow = () => ({
 
 
 const Home = () => {
-
+    // console.log();
 
     useEffect(() => {
+        async function setDataInitialCallFromHome() {
+
+            // const userSavedData = JSON.parse(localStorage.getItem("isLoggedIn"));
+            const userId = JSON.parse(localStorage.getItem("isLoggedIn"))?.userinfo?.data.at(-1)?.userInfo?.id;
+            const response = await fetch(
+                `https://localhost:44336/api/SalesReportManagement/${userId}`
+            );
+            const data2 = await response.json();
+
+            const filteredData = data2.filter((ele) => Array.isArray(ele.rows) && ele.rows.length >= 1);
+            localStorage.removeItem("listArray");
+            localStorage.setItem("listArray", JSON.stringify(filteredData));
+            console.log("from setDataInitialCallFromHome()");
+            console.log(filteredData);
+        }
+        console.log("initial call");
+        setDataInitialCallFromHome();
+
         setPageLoaded(document.readyState);
-    }, [document.readyState]);
+    });
 
 
 
@@ -44,6 +62,7 @@ const Home = () => {
 
 
     const generateVouherId = () => {
+
         let voucher = "";
         // console.log(localStorage.getItem("isLoggedIn"));
         const savedRecord = JSON.parse(localStorage.getItem("isLoggedIn"));
@@ -52,13 +71,15 @@ const Home = () => {
         return voucher;
     }
     const [isEditing, setIsEditing] = useState(false);
-    const [ addProductVisible , setAddProductVisible ] = useState(false);
+    const [addProductVisible, setAddProductVisible] = useState(false);
     const [formData, setFormData] = React.useState(() => {
         const savedItem = localStorage.getItem("isLoggedIn");
         const user = savedItem ? JSON.parse(savedItem) : null;
         // console.log( user?.data );
         // console.log(user?.userinfo?.data);
         const temp = JSON.parse(savedItem);
+        console.log("temp")
+        console.log(temp);// check
         let sher = temp?.userinfo?.data[0]?.userInfo?.id;
         // console.log(sher);
         // console.log( sher );
@@ -195,10 +216,19 @@ const Home = () => {
         }));
 
     };
+
     const savedInfo = JSON.parse(localStorage.getItem("isLoggedIn"));
+    console.log("203 | saved info 1");
+    console.log(savedInfo);
     const dataArray = savedInfo?.userinfo?.data || [];
     const finishedInfo = dataArray.slice(0, -1).filter(item => item.rows?.length >= 1);
     const listInfo = JSON.parse(localStorage.getItem("listArray")) || [];
+    console.log("208 | dataa Array ")
+    console.log(dataArray);
+
+    console.log("listInfo");
+    console.log(listInfo);
+
     const [editId, setEditId] = useState(null);
     const [refresh, setRefresh] = useState(0);
     function handleEditClick(ele) {
@@ -258,6 +288,7 @@ const Home = () => {
         const updatedData = await response.json();
         const existingList = JSON.parse(localStorage.getItem("listArray")) || [];
         const newList = existingList.map((item) => (item.id === editId ? updatedData : item));
+        localStorage.removeItem("listArray");
         localStorage.setItem("listArray", JSON.stringify(newList));
 
         setEditId(null);
@@ -334,7 +365,7 @@ const Home = () => {
                                 </tr>
                             </thead>
                             <tbody>
-                                { 
+                                {
                                     listInfo.map((ele, index) => {
                                         const narration = ele.narration ?? "";
                                         const rows = Array.isArray(ele.rows) ? ele.rows : [];

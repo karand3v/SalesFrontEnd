@@ -6,6 +6,7 @@ import Signup from "./components/Signup.jsx"
 import { useState } from 'react';
 import Profile from "./components/Profile.jsx"   
 import AddProducts from './components/AddProducts.jsx';
+import AppLayout from './components/AppLayout.jsx';
 const App = () => {
 
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
@@ -18,17 +19,21 @@ const App = () => {
   
   return (
     <Routes>
-      
-      <Route path="/" element={isLoggedIn ? <Home isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} /> 
-      : <Navigate to={"/login"} replace /> } /> 
-      {/* <Route path="/addProducts" element={<AddProducts />} />  */} 
-      <Route path="/Signup" element={<Signup />} /> 
-      <Route path="/logout" element={<Logout />} /> 
-      <Route path="/login" element={<LoginPage isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />} /> 
-      <Route path="/Profile" element={<Profile/>} /> 
-      <Route path="/Profile" element={<Profile/>} /> 
-      <Route path='/AddProducts' element={<AddProducts/>}/> 
-    </Routes> 
+      <Route
+        path="/login" 
+        element={<LoginPage isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />}
+      /> 
+      <Route path="/signup" element={<Signup />} />
+      <Route
+        element={isLoggedIn ? <AppLayout /> : <Navigate to="/login" replace />}
+      > 
+        <Route index element={<Home />} />
+        <Route path="/addProducts" element={<AddProducts />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/logout" element={<Logout />} />
+      </Route> 
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }
 

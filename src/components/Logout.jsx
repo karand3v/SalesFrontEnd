@@ -8,6 +8,9 @@ const Logout = () => {
         const userLoginInfo = JSON.parse(user)
         userLoginInfo.isLoggedIn = false;
         localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("listArray");
+        localStorage.removeItem("savedProducts");
+        
         localStorage.setItem("isLoggedIn" , JSON.stringify(userLoginInfo));
         navigate("/" , {
             replace : true

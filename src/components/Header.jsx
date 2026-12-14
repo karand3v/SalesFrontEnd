@@ -72,7 +72,7 @@ const Header = ({ isListVisible,
     e.preventDefault();
     const userSavedData = JSON.parse(localStorage.getItem("isLoggedIn"));
     const userId = userSavedData?.userinfo?.data.at(-1)?.userInfo?.id;
-
+    
     const response = await fetch(
       `https://localhost:44336/api/SalesReportManagement/${userId}`
     );
@@ -81,6 +81,9 @@ const Header = ({ isListVisible,
     const filteredData = data2.filter((ele) => Array.isArray(ele.rows) && ele.rows.length >= 1);
 
     localStorage.setItem("listArray", JSON.stringify(filteredData));
+    console.log(" 84 | List Array");
+    const listArray = localStorage.getItem("listArray");
+    console.log(listArray);     
     setIsListVisible(true);
     setListView(true);
     setIsEditing(false)
@@ -90,8 +93,6 @@ const Header = ({ isListVisible,
   function addProductHandler(e){
     // alert(' add Product Handler' );
     setAddProductVisible(!addProductVisible);
-    
-
     // navigate("/addProducts");
   }
 
@@ -110,9 +111,9 @@ const Header = ({ isListVisible,
         </div>
 
 
-        <div className="header-section middle-header-section">
+        {/* <div className="header-section middle-header-section">
           <search> hi </search>
-        </div>
+        </div> */}
 
         <div className="header-section right-header-section">
 
@@ -135,11 +136,11 @@ const Header = ({ isListVisible,
                 Orders List
               </button>)}
             
-              {(
+              {/* {(
                 isListVisible ? <button onClick={addProductHandler} className="add-Product-class">{addProductVisible ? "Quit Adding" : "Add Product"}</button> : ""
-              )}
+              )} */}
 
-          <Link to="/Chat">
+          {/* <Link to="/Chat">
             <CiChat1 />
           </Link>
           <Link to="/Profile">
@@ -156,10 +157,10 @@ const Header = ({ isListVisible,
           </Link>
           <Link to="/logout">
             <TbLogout />
-          </Link>
+          </Link> */}
         </div>
       </nav>
-      <div className="bottom-border-line-header"></div>
+      {/* <div className="bottom-border-line-header"></div> */}
       <Outlet />
     </>
   );

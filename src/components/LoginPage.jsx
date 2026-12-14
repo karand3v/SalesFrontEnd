@@ -23,10 +23,6 @@ const LoginPage = ({ isLoggedIn, setIsLoggedIn }) => {
 
     async function LoginSubmitHandler(e) {
         e.preventDefault();
-
-
-        
-
         const formData = new FormData(e.target);
         const userId = (formData.get("userId"));
         const password = formData.get("password");
@@ -63,6 +59,7 @@ const LoginPage = ({ isLoggedIn, setIsLoggedIn }) => {
                     userinfo: data
                 };
                 localStorage.setItem("isLoggedIn", JSON.stringify(user));
+                console.log(user);
                 toast.success("Successfully Logged In" ,{
                     theme: "dark" ,
                     transition : Zoom

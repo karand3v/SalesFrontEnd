@@ -16,7 +16,14 @@ Roboto
     box-sizing: border-box;
 }
 
+body {
+  zoom: 90%; /* or 0.9 */
+  height: 100%;
+}
 
+html {
+    height: 100vh;
+}
 @media ( min-width : 920px ){
     
 }
