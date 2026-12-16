@@ -8,6 +8,7 @@ table {
 
 th,
 td {
+  vertical-align: stretch;
   padding: 5px;
   text-align: center;
   border-right: 1px solid black;
@@ -68,18 +69,18 @@ td:nth-child(2) {
 }
 
 .submitButton{
-   height: 30px;
+  height: 30px;
   border-radius: 10px;
   border: 1px solid black;
   background-color: antiquewhite;
-  width: 40px;
-}
+  width: 40px;   
+}   
 
 
 .submitButton:hover {
   background-color: rgb(184, 183, 182);
   color: white;
-  box-shadow:
+  box-shadow: 
     0 0 0 1px rgba(0, 0, 0, 0.05),
     0 2px 4px rgba(0, 0, 0, 0.04),
     0 12px 24px -4px rgba(0, 0, 0, 0.08);
@@ -117,5 +118,5 @@ td:nth-child(2) {
   background-color: rgb(42, 235, 42);
   border:none;
   border: 1px solid black;
+  display: flex;
 }
-

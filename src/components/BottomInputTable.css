@@ -1,7 +1,7 @@
 table {
   margin: 14px;
-  border-collapse: separate; /* Required for rounded corners */
-  border-spacing: 0;         /* Removes gaps between cells */
+  border-collapse: separate; 
+  border-spacing: 0;        
   background-color: aliceblue;
   border-radius: 10px;
 }
@@ -11,10 +11,9 @@ th, td {
   text-align: center;
   border-right: 1px solid black;
   border-bottom: 1px solid black;
-  position: relative; /* Keeps dropdowns anchored properly */
+  position: relative;
 }
 
-/* Outer Top & Left Borders */
 th {
   border-top: 1px solid black;
 }
@@ -24,7 +23,6 @@ td:first-child {
   border-left: 1px solid black;
 }
 
-/* Round the 4 Outer Corners */
 thead tr:first-child th:first-child {
   border-top-left-radius: 10px;
 }

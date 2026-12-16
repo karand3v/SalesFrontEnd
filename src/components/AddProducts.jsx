@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import "./AddProducts.css";
 import { toast } from "react-toastify";
+import { BiEditAlt } from "react-icons/bi";
+import { FcDeleteDatabase, FcDeleteRow } from "react-icons/fc";
+import { FiDelete } from "react-icons/fi";
+import { FaDeleteLeft } from "react-icons/fa6";
+import { MdSnippetFolder } from "react-icons/md";
 // import Header from "./Header.jsx";
 
 const INITIAL_FORM_STATE = {
@@ -13,13 +18,23 @@ const INITIAL_FORM_STATE = {
 
 const AddProducts = () => {
 
+
+
+    console.log();
+    const [refresh , setRefresh] = useState(true);
+    const [isFormVisible, setIsFormVisible] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
     const [savedProducts, setSavedProducts] = useState(() => {
         const local = localStorage.getItem("savedProducts");
         return local ? JSON.parse(local) : [];
     });
+    console.log(JSON.parse(localStorage.getItem("isLoggedIn")));
+    console.log(savedProducts);
+
 
     const [productPostForm, setProductPostForm] = useState(INITIAL_FORM_STATE);
+    const [isEditingProduct, setIsEditingProduct] = useState(false);
+    const [editingProdId, setEditingProdId] = useState(undefined);
     const fileInputRef = useRef(null);
 
     function handleFieldChange(e) {
@@ -66,73 +81,146 @@ const AddProducts = () => {
             }
         }
         loadProducts();
-    }, []);
+    }, [isFormVisible , ]);
 
     const handleAddProduct = async (e) => {
         e.preventDefault();
-        if (!productPostForm.productName.trim()) {
-            toast.warning("Product name is required", { theme: "dark" });
-            return;
-        }
-
-        const productPayload = {
-            productName: productPostForm.productName.trim(),
-            productCategory: productPostForm.productCategory.trim(),
-            productDescription: productPostForm.productDescription.trim(),
-            productImage: productPostForm.productImage,
-            productPrice:
-                productPostForm.productPrice === ""
-                    ? null
-                    : Number(productPostForm.productPrice),
-        };
-
-        try {
-            const response = await fetch(
-                "https://localhost:44336/api/SalesReportManagement/product",
-                {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(productPayload),
-                }
-            );
-
-            if (response.ok) {
-                setSavedProducts((previous) => [...previous, productPayload]);
-                toast.success("New product added successfully", { theme: "dark" });
-                setProductPostForm(INITIAL_FORM_STATE);
-                if (fileInputRef.current) {
-                    fileInputRef.current.value = "";
-                }
-            } else {
-                const errorText = await response.text();
-                console.error(`Error adding product (${response.status}):`, errorText);
-                toast.error("Something went wrong", { theme: "dark" });
+        if (!isEditingProduct) {
+            if (!productPostForm.productName.trim()) {
+                toast.warning("Product name is required", { theme: "dark" });
+                return;
             }
-        } catch (error) {
-            console.error("Error adding product:", error.message);
-            toast.error("Unable to add product", { theme: "dark" });
+
+            const productPayload = {
+                productName: productPostForm.productName.trim(),
+                productCategory: productPostForm.productCategory.trim(),
+                productDescription: productPostForm.productDescription.trim(),
+                productImage: productPostForm.productImage,
+                productPrice:
+                    productPostForm.productPrice === ""
+                        ? null
+                        : Number(productPostForm.productPrice),
+            };
+
+            try {
+                const response = await fetch(
+                    "https://localhost:44336/api/SalesReportManagement/product",
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(productPayload),
+                    }
+                );
+
+                if (response.ok) {
+                    setSavedProducts((previous) => [...previous, productPayload]);
+                    toast.success("New product added successfully", { theme: "dark" });
+                    setProductPostForm(INITIAL_FORM_STATE);
+                    if (fileInputRef.current) {
+                        fileInputRef.current.value = "";
+                    }
+                } else {
+                    const errorText = await response.text();
+                    console.error(`Error adding product (${response.status}):`, errorText);
+                    toast.error("Something went wrong", { theme: "dark" });
+                }
+            } catch (error) {
+                console.error("Error adding product:", error.message);
+                toast.error("Unable to add product", { theme: "dark" });
+            } finally {
+                setIsFormVisible(false);
+            }
+        } else {
+            const id = editingProdId;
+            try {
+                const res = await fetch(`https://localhost:44336/api/SalesReportManagement/update/product/${id}`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(productPostForm)
+                });
+                const response = await res.text();
+                console.log(response);
+
+                if (res.ok) {
+                    toast.success("Item Updated", {
+                        theme: 'dark'
+                    });
+                    return;
+                } else {
+                    toast.error("Something went wrong While Updating Item", {
+                        theme: "dark"
+                    });
+                    return;
+                }
+            } catch (e) {
+                console.error("error in editing product : " + e.message);
+            } finally {
+                setProductPostForm(INITIAL_FORM_STATE);
+                setIsFormVisible(false);
+            }
         }
     };
+
+
 
     useEffect(() => {
         localStorage.setItem("savedProducts", JSON.stringify(savedProducts));
     }, [savedProducts]);
 
-    const [isFormVisible, setIsFormVisible] = useState(false);
 
 
     function addProductHandler() {
         setIsFormVisible((prev) => {
+            setProductPostForm(INITIAL_FORM_STATE)
             const nextState = !prev;
             console.log("New state will be:", nextState);
             return nextState;
         });
     }
 
+    function editProductHandler(product) {
+        const temp = JSON.stringify(product);
+        const temp2 = JSON.parse(temp);
+        delete temp2.productID;
+        setEditingProdId(product.productID);
+        setIsEditingProduct(true);
+        setProductPostForm(temp2);
+        setIsFormVisible(true);
+    }
+
+    async function deleteProductHandler(product) {
+        // console.log("this is from delete product handler");
+        const prodId = product.productID;
+        // console.log(prodId);
+
+        try {
+
+            const res = await fetch(`https://localhost:44336/api/SalesReportManagement/delete/product/${prodId}`, {
+                method: "DELETE",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+            const response = await res.text();
+            console.log(response);
+            if( res.ok ){
+                toast.success("Deleted Successfully : " , { theme : "dark"});
+            }else{
+                toast.error("Something Went wrong while deleting Product : " , { theme : "dark"});
+            }
+        }catch(err){
+            console.log("Error deleting product " + err.message);
+        }finally{
+            setIsFormVisible(true);
+        }
+    }
+
     return (
         <div className="add-product-main-container">
             {/* <Header /> */}
-            <button className="add-product-button" onClick={addProductHandler}> { isFormVisible ?"QUIT" : "Add Product"} </button>
+            <button className="add-product-button" onClick={addProductHandler}> {isFormVisible ? "QUIT" : "Add Product"} </button>
             {!isFormVisible ? <div className="all-products-table">
                 <table className="all-Listing-Table">
                     <thead>
@@ -143,6 +231,7 @@ const AddProducts = () => {
                             <th>Product Description</th>
                             <th>Product Image</th>
                             <th>Product Price</th>
+                            <th> Actions </th>
                         </tr>
                     </thead>
                     <tbody>
@@ -164,6 +253,16 @@ const AddProducts = () => {
                                     )}
                                 </td>
                                 <td>{product.productPrice}</td>
+                                <td> {
+                                    <div className="add-product-div">
+                                        <button className="edit-product" onClick={() => editProductHandler(product)}>
+                                            <BiEditAlt />
+                                        </button>
+                                        <button className="delete-product" onClick={() => deleteProductHandler(product)}>
+                                            <FiDelete />
+                                        </button>
+                                    </div>
+                                } </td>
                             </tr>
                         ))}
                     </tbody>
@@ -174,7 +273,6 @@ const AddProducts = () => {
                     <form className="AddProductForm" onSubmit={handleAddProduct}>
                         <label htmlFor="productNameId">Product Name:</label>
                         <input
-
                             type="text"
                             placeholder="Product Name"
                             value={productPostForm.productName}
@@ -229,7 +327,7 @@ const AddProducts = () => {
                             onChange={handleFieldChange}
                         />
 
-                        <button type="submit">Add Product</button>
+                        <button type="submit">Save Product</button>
                     </form>
                 </div>}
         </div>

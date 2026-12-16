@@ -135,9 +135,9 @@ const RightSection = ({
                                 Grand Total:
                             </td>
                             <td colSpan={2} style={{ fontWeight: "bold", textAlign: "start" }}>{grandTotal.toFixed(2)}</td>
-                        </tr>
+                        </tr>   
                         <tr>
-                            <td colSpan={2}>
+                            <td colSpan={2} className="Save-button-row" >
                                 <button type="submit" className="submitButton" aria-label="Prepare form data">
                                     <IoSaveOutline />
                                 </button>

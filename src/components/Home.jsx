@@ -352,8 +352,8 @@ const Home = () => {
                     <div className={isListVisible ? "home-list-container" : "display-none"}>
                         {/* // show a list of all the data saved by the particular user */}
                         {addProductVisible ? <AddProducts /> : <table>
-                            <thead>
-                                <tr>
+                            <thead> 
+                                <tr> 
                                     <th> S.no </th>
                                     <th> Number of Items </th>
                                     <th> Creation Date </th>
@@ -363,13 +363,12 @@ const Home = () => {
                                     <th> Narration </th>
                                     <th> Options </th>
                                 </tr>
-                            </thead>
+                            </thead> 
                             <tbody>
                                 {
                                     listInfo.map((ele, index) => {
                                         const narration = ele.narration ?? "";
                                         const rows = Array.isArray(ele.rows) ? ele.rows : [];
-
                                         return (
                                             <tr key={index}>
                                                 <td>
@@ -384,8 +383,10 @@ const Home = () => {
                                                 <td> {ele.grandTotal} </td>
                                                 <td> {narration.length > 20 ? narration.slice(0, 21) + "..." : narration === "" ? "N/A" : narration} </td>
                                                 <td className='optionColumn-table'>
+                                                    <div>
                                                     <button onClick={() => handleEditClick(ele)}> <FaEdit /> </button>
                                                     <button onClick={() => handleDeleteClick(ele.id)}> <MdDeleteForever /> </button>
+                                                    </div>
                                                 </td>
 
                                             </tr>
@@ -421,7 +422,7 @@ const Home = () => {
 
                 </div>
 
-                <Footer />
+                {/* <Footer /> */}
             </div>
         )
     )

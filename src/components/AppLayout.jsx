@@ -11,6 +11,8 @@ import { CgLogOut } from "react-icons/cg";
 import { IoLogOutOutline } from "react-icons/io5";
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import geminiGif from "../assets/Sales/Gemini Google AI.gif"
+import { MdCategory } from "react-icons/md";
+import { TbCategoryFilled } from "react-icons/tb";
 const AppLayout = () => {
     const location = useLocation();
     let pageTitle = "Home";
@@ -43,6 +45,10 @@ const AppLayout = () => {
                     <NavLink to="/profile" className="app-sidebar-link">
                         <FiUser aria-hidden="true" />
                         <span>My Profile</span>
+                    </NavLink>
+                    <NavLink to="/newCategory" className="app-sidebar-link">
+                        <TbCategoryFilled aria-hidden="true" />
+                        <span>New Category</span>
                     </NavLink>
                 </nav>
 

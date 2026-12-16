@@ -17,18 +17,15 @@ Roboto
 }
 
 body {
-  zoom: 90%; /* or 0.9 */
-  height: 100%;
+  min-height: 100%;
 }
 
 html {
-    height: 100vh;
+    min-height: 100%;
 }
 @media ( min-width : 920px ){
     
 }
-
-
 
 
 

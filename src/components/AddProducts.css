@@ -1,5 +1,5 @@
 .add-product-main-container{
-    /* Use the available content width beside the shared sidebar. */
+    
     width: 100%;
     min-height: 100%;
     box-sizing: border-box;
@@ -70,7 +70,7 @@
 .add-product-main-container{
     /* animation : leftToRight 0.6s ease-out forwards; */
     width:100%;
-    height: 10vh;
+    min-height: 100%;
     box-sizing: border-box;
 }
 
@@ -102,4 +102,29 @@
     margin-right: 11px;
     border-radius: 4px;    
     min-height: 40px;
+}
+
+.add-product-div{
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-product-div > button:hover{
+    cursor: pointer;
+}
+
+.add-product-div > button{
+    width: 1.6rem;
+    height: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.AddProductForm > button {
+    border: 1px solid black;
+    border-radius: 10px;
 }
