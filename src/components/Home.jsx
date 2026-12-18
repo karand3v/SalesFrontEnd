@@ -19,14 +19,57 @@ gsap.registerPlugin(useGSAP);
 
 
 
-import ContextMenu from "../components/ContextMenu.jsx";
 const createEmptyRow = () => ({
     id: crypto.randomUUID(),
+    productID: null,
     itemDetail: "",
     qty: "",
     uom: "",
     rate: "",
 });
+
+const toIsoDocumentDate = (date) => {
+    if (!date) return null;
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        return `${date}T00:00:00Z`;
+    }
+
+    const ddMmYyyy = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(date);
+    if (ddMmYyyy) {
+        const [, day, month, year] = ddMmYyyy;
+        return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}T00:00:00Z`;
+    }
+
+    const parsedDate = new Date(date);
+    return Number.isNaN(parsedDate.getTime()) ? null : parsedDate.toISOString();
+};
+
+const getApiErrorMessage = (responseData, fallback) => {
+    if (responseData?.message) return responseData.message;
+    if (responseData?.errors) {
+        return Object.values(responseData.errors).flat().join(" ");
+    }
+    return responseData?.title || fallback;
+};
+
+const toDisplayDate = (date) => {
+    if (typeof date !== "string" || !date) return "";
+
+    const isoDate = /^(\d{4})-(\d{2})-(\d{2})/.exec(date);
+    if (isoDate) {
+        const [, year, month, day] = isoDate;
+        return `${day}/${month}/${year}`;
+    }
+
+    return date;
+};
+
+const getOrderTimestamp = (order) => {
+    const timestamp = order?.createdAt || order?.documentDate;
+    const parsed = typeof timestamp === "string" ? Date.parse(timestamp) : NaN;
+    return Number.isNaN(parsed) ? 0 : parsed;
+};
 
 
 
@@ -62,13 +105,17 @@ const Home = () => {
 
 
     const generateVouherId = () => {
+        const savedRecord = JSON.parse(localStorage.getItem("isLoggedIn") || "null");
+        const loginData = savedRecord?.userinfo?.data;
+        const listedData = JSON.parse(localStorage.getItem("listArray") || "[]");
+        const loginRecords = Array.isArray(loginData) ? loginData : [];
+        const listedRecords = Array.isArray(listedData) ? listedData : [];
+        const highestVoucherNumber = [...loginRecords, ...listedRecords].reduce((highest, record) => {
+            const match = /^ES-(\d+)$/i.exec(record?.voucherNo || "");
+            return match ? Math.max(highest, Number(match[1])) : highest;
+        }, 0);
 
-        let voucher = "";
-        // console.log(localStorage.getItem("isLoggedIn"));
-        const savedRecord = JSON.parse(localStorage.getItem("isLoggedIn"));
-        // console.log(savedRecord?.userinfo?.data.length);
-        voucher = String(savedRecord?.userinfo?.data.length).padStart(3, '0');
-        return voucher;
+        return String(highestVoucherNumber + 1).padStart(3, "0");
     }
     const [isEditing, setIsEditing] = useState(false);
     const [addProductVisible, setAddProductVisible] = useState(false);
@@ -86,14 +133,16 @@ const Home = () => {
         if (!sher) {
             sher = temp?.userinfo?.data.at(-1)?.userInfo?.id;
         }
+        const newDate = new Date().toLocaleDateString("en-GB");
         return {
             userId: sher,
             voucherNo: `ES-${generateVouherId()}`,
-            date: new Date().toISOString().split("T")[0],
+            // date: new Date().toISOString().split("T")[0],
+            date : newDate.toString(),
             location: '',
             orderType: '',
             narration: '',
-            rows: Array.from({ length: 5 }, createEmptyRow),
+            rows: Array.from({ length: 6 }, createEmptyRow),
         };
     });
     const [isListVisible, setIsListVisible] = useState(true);
@@ -116,6 +165,7 @@ const Home = () => {
             ),
         }));
     };
+
     const handleAddRow = () => {
         setFormData((previousData) => ({
             ...previousData,
@@ -130,45 +180,72 @@ const Home = () => {
         }));
     };
     const handleClearRows = () => {
+        const todayDateTemp = new Date().toISOString();
+        // console.log(todayDateTemp);
+        setFormData((previousData) => ({
+            ...previousData,
+            voucherNo: `ES-${generateVouherId()}`,
+            // date: new Date().toISOString().split("T")[0],
+            date: new Date(todayDateTemp).toLocaleDateString("en-GB"),
+            location: '',   
+            orderType: '',
+            narration: '',
+            rows: Array.from({ length: 5 }, createEmptyRow),
+        }));
         setIsEditing(false);
         setListView(true);
         setIsListVisible(true);
-        setFormData((previousData) => ({
-            ...previousData,
-            rows: previousData.rows.map((row) => ({
-                ...row,
-                itemDetail: "",
-                qty: "",
-                uom: "",
-                rate: "",
-            })),
-        }));
     };
     const handleSave = async (event) => {
-        setListView(true);
-        setIsListVisible(true);
+        // setListView(true);
+        // setIsListVisible(true);
         event.preventDefault();
         const { date, location, rows } = formData;
 
         if (!location) {
-            toast.warning("Select a and room.", {
+            toast.warning("Select a room.", {
                 theme: "dark"
             });
             return;
         }
 
+        const documentDate = toIsoDocumentDate(date);
+        if (!documentDate) {
+            toast.warning("Select a valid date.", {
+                theme: "dark"
+            });
+            return;
+        }
+
+        const salesRows = rows.filter((row) =>
+            row.itemDetail || row.uom || row.qty !== "" || row.rate !== ""
+        );
+        console.log( salesRows );
+
+        const RightAllValid = salesRows.some( p => p.itemDetail !== "" && p.qty !== ""  && p.rate !== "" && p.uom !=="");
+        if( !RightAllValid ){
+            toast.warning("Order Details are required" , { theme : "dark"});
+            return;
+        }
+
+        if (salesRows.some((row) => !row.productID)) {
+            toast.warning("Select a product from the catalog for every sales row.", {
+                theme: "dark"
+            });
+            return;
+        }
+
+        
+
         const postData = {
             userId: formData.userId,
-            documentDate: date,
+            documentDate,
             voucherNo: formData.voucherNo,
             narration: formData.narration,
             roomNumber: location,
-            rows: rows
-                .filter((row) =>
-                    row.itemDetail || row.uom || row.qty !== "" || row.rate !== ""
-                )
-                .map((row, index) => ({
+            rows: salesRows.map((row, index) => ({
                     lineNo: index + 1,
+                    productID: row.productID,
                     itemDetail: row.itemDetail,
                     qty: Number(row.qty) || 0,
                     uom: row.uom,
@@ -192,7 +269,7 @@ const Home = () => {
         const responseData = response.status === 204 ? null : await response.json();
         if (!response.ok) {
             console.error(" failed:", responseData);
-            window.alert(`Save failed (${response.status}): ${responseData?.title || response.statusText}`);
+            window.alert(`Save failed (${response.status}): ${getApiErrorMessage(responseData, response.statusText)}`);
             return;
         }
         toast.success("Entry Saved", {
@@ -200,16 +277,18 @@ const Home = () => {
         });
         console.log("Response from API:", responseData);
 
-        if (responseData?.rows?.length) {
+        if (responseData) {
             const existingList = JSON.parse(localStorage.getItem("listArray")) || [];
-            localStorage.setItem("listArray", JSON.stringify([...existingList, responseData]));
+            localStorage.setItem("listArray", JSON.stringify([responseData, ...existingList]));
         }
-
+        const todayDateTemp = new Date().toISOString();
+        console.log(todayDateTemp);
         setFormData((previousData) => ({
             ...previousData,
-            voucherNo: crypto.randomUUID(),
-            date: new Date().toISOString().split("T")[0],
-            location: '',
+            voucherNo: `ES-${generateVouherId()}`,
+            // date: new Date().toISOString().split("T")[0],
+            date: new Date(todayDateTemp).toLocaleDateString("en-GB"),
+            location: '',   
             orderType: '',
             narration: '',
             rows: Array.from({ length: 5 }, createEmptyRow),
@@ -222,7 +301,9 @@ const Home = () => {
     console.log(savedInfo);
     const dataArray = savedInfo?.userinfo?.data || [];
     const finishedInfo = dataArray.slice(0, -1).filter(item => item.rows?.length >= 1);
-    const listInfo = JSON.parse(localStorage.getItem("listArray")) || [];
+    const listInfo = (
+        JSON.parse(localStorage.getItem("listArray")) || []
+    ).slice().sort((first, second) => getOrderTimestamp(second) - getOrderTimestamp(first));
     console.log("208 | dataa Array ")
     console.log(dataArray);
 
@@ -230,7 +311,7 @@ const Home = () => {
     console.log(listInfo);
 
     const [editId, setEditId] = useState(null);
-    const [refresh, setRefresh] = useState(0);
+    const [, setRefresh] = useState(0);
     function handleEditClick(ele) {
         console.log("handle Click Edit")
         setIsEditing(true);
@@ -239,13 +320,14 @@ const Home = () => {
         setFormData({
             userId: ele.userId,
             voucherNo: ele.voucherNo,
-            date: typeof ele.documentDate === "string" ? ele.documentDate.slice(0, 10) : "",
+            date: toDisplayDate(ele.documentDate),
             location: ele.roomNumber ?? "",
             orderType: "",
             narration: ele.narration || "",
 
             rows: (Array.isArray(ele.rows) ? ele.rows : []).map((r) => ({
                 id: crypto.randomUUID(),
+                productID: r.productID ?? null,
                 itemDetail: r.itemDetail,
                 qty: r.qty,
                 uom: r.uom,
@@ -262,16 +344,33 @@ const Home = () => {
     const handleUpdate = async (event) => {
         event.preventDefault();
 
+        const documentDate = toIsoDocumentDate(formData.date);
+        if (!documentDate) {
+            toast.warning("Select a valid date.", {
+                theme: "dark"
+            });
+            return;
+        }
+
+        const salesRows = formData.rows.filter((row) =>
+            row.itemDetail || row.uom || row.qty !== "" || row.rate !== ""
+        );
+        if (salesRows.some((row) => !row.productID)) {
+            toast.warning("Select a product from the catalog for every sales row.", {
+                theme: "dark"
+            });
+            return;
+        }
+
         const postData = {
             userId: formData.userId,
-            documentDate: formData.date,
+            documentDate,
             voucherNo: formData.voucherNo,
             narration: formData.narration,
             roomNumber: formData.location,
-            rows: formData.rows
-                .filter((row) => row.itemDetail || row.uom || row.qty !== "" || row.rate !== "")
-                .map((row, index) => ({
+            rows: salesRows.map((row, index) => ({
                     lineNo: index + 1,
+                    productID: row.productID,
                     itemDetail: row.itemDetail,
                     qty: Number(row.qty) || 0,
                     uom: row.uom,
@@ -286,6 +385,13 @@ const Home = () => {
         });
 
         const updatedData = await response.json();
+        if (!response.ok) {
+            toast.error(getApiErrorMessage(updatedData, `Could not update record (${response.status}).`), {
+                theme: "dark"
+            });
+            return;
+        }
+
         const existingList = JSON.parse(localStorage.getItem("listArray")) || [];
         const newList = existingList.map((item) => (item.id === editId ? updatedData : item));
         localStorage.removeItem("listArray");
@@ -295,7 +401,7 @@ const Home = () => {
         setFormData((previousData) => ({
             ...previousData,
             voucherNo: `ES-${generateVouherId()}`,
-            date: new Date().toISOString().split("T")[0],
+            date: new Date().toLocaleDateString("en-GB"),
             location: '',
             orderType: '',
             narration: '',
@@ -307,7 +413,39 @@ const Home = () => {
     };
 
     const handleDeleteClick = async (id) => {
-        console.log("Deleting......");
+
+        const confirmation = window.confirm("Delete this entry ?");
+        if( !confirmation ){
+            toast.warning("Transaction Cancelled " , { theme : "dark"});
+            return;
+        }
+        try {
+            const response = await fetch(
+                `https://localhost:44336/api/SalesReportManagement/delete/${id}`,
+                { method: "DELETE" }
+            );
+
+            if (!response.ok) {
+                toast.error(
+                    response.status === 404
+                        ? "Record not found."
+                        : `Could not delete record (${response.status}).`,
+                    { theme: "dark" }
+                );
+                return;
+            }
+
+            const existingList = JSON.parse(localStorage.getItem("listArray") || "[]");
+            localStorage.setItem(
+                "listArray",
+                JSON.stringify(existingList.filter((item) => item.id !== id))
+            );
+            setRefresh((previousRefresh) => previousRefresh + 1);
+            toast.success("Record deleted.", { theme: "dark" });
+        } catch (error) {
+            console.error("Failed to delete sales record:", error);
+            toast.error("Could not delete record. Please try again.", { theme: "dark" });
+        }
     };
 
     function handleCancelEdit() {
@@ -316,7 +454,7 @@ const Home = () => {
         setFormData((previousData) => ({
             ...previousData,
             voucherNo: `ES-${generateVouherId()}`,
-            date: new Date().toISOString().split("T")[0],
+            date: new Date().toLocaleDateString("en-GB"),
             location: '',
             orderType: '',
             narration: '',
@@ -351,7 +489,7 @@ const Home = () => {
 
                     <div className={isListVisible ? "home-list-container" : "display-none"}>
                         {/* // show a list of all the data saved by the particular user */}
-                        {addProductVisible ? <AddProducts /> : <table>
+                        {addProductVisible ? <AddProducts /> : <table className="productCategory-Table">
                             <thead> 
                                 <tr> 
                                     <th> S.no </th>
@@ -384,8 +522,8 @@ const Home = () => {
                                                 <td> {narration.length > 20 ? narration.slice(0, 21) + "..." : narration === "" ? "N/A" : narration} </td>
                                                 <td className='optionColumn-table'>
                                                     <div>
-                                                    <button onClick={() => handleEditClick(ele)}> <FaEdit /> </button>
-                                                    <button onClick={() => handleDeleteClick(ele.id)}> <MdDeleteForever /> </button>
+                                                    <button  onClick={() => handleEditClick(ele)}> <FaEdit /> </button>
+                                                    <button  onClick={() => handleDeleteClick(ele.id)}> <MdDeleteForever /> </button>
                                                     </div>
                                                 </td>
 

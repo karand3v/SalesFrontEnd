@@ -22,6 +22,8 @@ const AppLayout = () => {
         pageTitle = "Add Product";
     } else if (location.pathname === "/profile") {
         pageTitle = "My Profile";
+    }else if( location.pathname === "/newCategory"){
+        pageTitle = "Create Category";
     }
 
     return (
@@ -42,13 +44,13 @@ const AppLayout = () => {
                         <FiBox aria-hidden="true" />
                         <span>Add Product</span>
                     </NavLink>
-                    <NavLink to="/profile" className="app-sidebar-link">
-                        <FiUser aria-hidden="true" />
-                        <span>My Profile</span>
-                    </NavLink>
                     <NavLink to="/newCategory" className="app-sidebar-link">
                         <TbCategoryFilled aria-hidden="true" />
                         <span>New Category</span>
+                    </NavLink>
+                    <NavLink to="/profile" className="app-sidebar-link">
+                        <FiUser aria-hidden="true" />
+                        <span>My Profile</span>
                     </NavLink>
                 </nav>
 

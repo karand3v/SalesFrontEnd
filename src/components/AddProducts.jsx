@@ -2,10 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import "./AddProducts.css";
 import { toast } from "react-toastify";
 import { BiEditAlt } from "react-icons/bi";
-import { FcDeleteDatabase, FcDeleteRow } from "react-icons/fc";
-import { FiDelete } from "react-icons/fi";
-import { FaDeleteLeft } from "react-icons/fa6";
-import { MdSnippetFolder } from "react-icons/md";
+import { CiTrash } from "react-icons/ci";
 // import Header from "./Header.jsx";
 
 const INITIAL_FORM_STATE = {
@@ -16,14 +13,19 @@ const INITIAL_FORM_STATE = {
     productImage: "",
 };
 
+
+
+
+
+
+
 const AddProducts = () => {
 
 
 
     console.log();
-    const [refresh , setRefresh] = useState(true);
     const [isFormVisible, setIsFormVisible] = useState(false);
-    const [isOpen, setIsOpen] = useState(false);
+    const [, setIsOpen] = useState(false);
     const [savedProducts, setSavedProducts] = useState(() => {
         const local = localStorage.getItem("savedProducts");
         return local ? JSON.parse(local) : [];
@@ -81,7 +83,7 @@ const AddProducts = () => {
             }
         }
         loadProducts();
-    }, [isFormVisible , ]);
+    }, [isFormVisible,]);
 
     const handleAddProduct = async (e) => {
         e.preventDefault();
@@ -119,16 +121,19 @@ const AddProducts = () => {
                     if (fileInputRef.current) {
                         fileInputRef.current.value = "";
                     }
-                } else {
+                    return;
+                } else if (response.status == 409) {
                     const errorText = await response.text();
                     console.error(`Error adding product (${response.status}):`, errorText);
-                    toast.error("Something went wrong", { theme: "dark" });
+                    toast.error("Product Already Exist", { theme: "dark" });
+                    return;
                 }
             } catch (error) {
                 console.error("Error adding product:", error.message);
                 toast.error("Unable to add product", { theme: "dark" });
+                return;
             } finally {
-                setIsFormVisible(false);
+                // setIsFormVisible(false);
             }
         } else {
             const id = editingProdId;
@@ -191,35 +196,46 @@ const AddProducts = () => {
     }
 
     async function deleteProductHandler(product) {
+
+
+
+        const confirmation = window.confirm(
+            "This product may be used in sales records associated with other accounts.\nAre you sure you want to delete this product?"
+        );
         // console.log("this is from delete product handler");
+        if (!confirmation) {
+            toast.warning("Deletion Cancelled", { theme: "dark" });
+            return;
+        }
         const prodId = product.productID;
         // console.log(prodId);
 
         try {
-
             const res = await fetch(`https://localhost:44336/api/SalesReportManagement/delete/product/${prodId}`, {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json"
                 }
             });
-            const response = await res.text();
-            console.log(response);
-            if( res.ok ){
-                toast.success("Deleted Successfully : " , { theme : "dark"});
-            }else{
-                toast.error("Something Went wrong while deleting Product : " , { theme : "dark"});
+            const response = await res.json();
+            if (res.ok) {
+                setSavedProducts((products) => products.filter((item) => item.productID !== prodId));
+                toast.success(response.message || "Product deleted.", { theme: "dark" });
+            } else {
+                toast.error(response.message || `Could not delete product (${res.status}).`, { theme: "dark" });
             }
-        }catch(err){
-            console.log("Error deleting product " + err.message);
-        }finally{
-            setIsFormVisible(true);
+        } catch (err) {
+            console.error("Error deleting product:", err);
+            toast.error("Could not delete product. Please try again.", { theme: "dark" });
         }
     }
 
+    const productCategoriesData = JSON.parse(localStorage.getItem("saved-categories"));
+    console.log(productCategoriesData);
     return (
         <div className="add-product-main-container">
             {/* <Header /> */}
+            <h2 className="header-top-name" > {isFormVisible ? "Add Product" : "Product List"} </h2>
             <button className="add-product-button" onClick={addProductHandler}> {isFormVisible ? "QUIT" : "Add Product"} </button>
             {!isFormVisible ? <div className="all-products-table">
                 <table className="all-Listing-Table">
@@ -259,7 +275,8 @@ const AddProducts = () => {
                                             <BiEditAlt />
                                         </button>
                                         <button className="delete-product" onClick={() => deleteProductHandler(product)}>
-                                            <FiDelete />
+                                            <CiTrash />
+
                                         </button>
                                     </div>
                                 } </td>
@@ -289,12 +306,19 @@ const AddProducts = () => {
                             onChange={handleFieldChange}
                             value={productPostForm.productCategory}
                         >
-                            <option value="electronics-Tech">Electronics & Tech</option>
+                            {/* <option value="electronics-Tech">Electronics & Tech</option>
                             <option value="Apparel-Accessories">Apparel & Accessories</option>
                             <option value="Home-Living">Home & Living</option>
                             <option value="Beauty-Personal-Care">Beauty & Personal Care</option>
                             <option value="Food-Grocery">Food & Grocery</option>
-                            <option value="Software-Digital">Software & Digital</option>
+                            <option value="Software-Digital">Software & Digital</option> */}
+                            {
+                                productCategoriesData.map((cat) => {
+                                    return (
+                                        <option key={cat.categoryID} value={cat.categoryName}>{cat.categoryName}</option>
+                                    )
+                                })
+                            }
                         </select>
 
                         <label htmlFor="productDescriptionId">Product Description:</label>
@@ -327,7 +351,7 @@ const AddProducts = () => {
                             onChange={handleFieldChange}
                         />
 
-                        <button type="submit">Save Product</button>
+                        <button className="Save-product-button" type="submit">Save Product</button>
                     </form>
                 </div>}
         </div>

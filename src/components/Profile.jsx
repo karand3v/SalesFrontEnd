@@ -2,7 +2,7 @@ import React from 'react'
 
 const Profile = () => {
   return (
-    <div> Hi sir </div>
+    <div> User Profile / Yet to be Implemented </div>
   )
 }
 

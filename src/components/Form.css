@@ -1,6 +1,6 @@
 
 .Form-Div{
-    width: 300px;
+    width: 250px;
     background-color: aliceblue;
     height: 410px;
     border-radius: 10px;
@@ -10,7 +10,8 @@
     flex-direction: column;
     width: 100%;
     height: 100%;
-    gap:10px;
+    gap:20px;
+    padding-top: 10px;
     padding:10px;
 }
 .form-section-1{
@@ -44,4 +45,30 @@
 
 .input-date{
     padding: 10px;
+}
+
+.first-two{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: baseline;
+}
+
+
+.first-two > input {
+    cursor: pointer;
+    padding: 0px;
+    border: 1px dashed black;
+    height: 100%;
+    border-radius: 9px;
+    /* padding-left: 5px; */
+    padding: 4px;
+    background-color: white;
+}
+
+
+.first-two > input:focus{
+    outline: none;
+    /* border: none; */
+    caret-color: transparent;
 }

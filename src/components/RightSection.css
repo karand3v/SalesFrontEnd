@@ -14,6 +14,7 @@ td {
   border-right: 1px solid black;
   border-bottom: 1px solid black;
   position: relative;
+  max-width: 200px;
 }
 
 th {
@@ -42,13 +43,6 @@ tfoot tr:last-child td:last-child {
   border-bottom-right-radius: 10px;
 }
 
-/* Column Widths */
-th:nth-child(2),
-td:nth-child(2) {
-  width: 150px;
-}
-
-
 .ClearButton {
   height: 30px;
   border-radius: 10px;
@@ -57,6 +51,9 @@ td:nth-child(2) {
   width: 40px;
   color: white;
   border: none;
+  transition: all 0.2s;
+    cursor: pointer;
+
 }
 
 .ClearButton:hover {
@@ -66,25 +63,17 @@ td:nth-child(2) {
     0 0 0 1px rgba(0, 0, 0, 0.05),
     0 2px 4px rgba(0, 0, 0, 0.04),
     0 12px 24px -4px rgba(0, 0, 0, 0.08);
+  transform: scale(1.1);
 }
 
-.submitButton{
-  height: 30px;
-  border-radius: 10px;
-  border: 1px solid black;
-  background-color: antiquewhite;
-  width: 40px;   
-}   
 
-
-.submitButton:hover {
-  background-color: rgb(184, 183, 182);
-  color: white;
-  box-shadow: 
-    0 0 0 1px rgba(0, 0, 0, 0.05),
-    0 2px 4px rgba(0, 0, 0, 0.04),
-    0 12px 24px -4px rgba(0, 0, 0, 0.08);
+.ClearButton:active{
+  opacity: 20%;
+  /* transform: scale(0.5); */
 }
+ 
+
+
 
 
 @media ( min-width : 920px ){
@@ -100,6 +89,7 @@ td:nth-child(2) {
 
 
 .sherTable{
+  width: 100%;
   animation: bottomToTop 0.6s ease-out forwards;
 }
 @keyframes bottomToTop{
@@ -111,12 +101,106 @@ td:nth-child(2) {
         transform: translateY(0px);
         opacity: 1;
     }
+  }
+  
+  .submitButton{
+    width: 4rem;
+    height: 1.6rem;
+    border-radius: 6px;
+    color: rgb(0, 0, 0);
+    background-color: rgb(0, 255, 0);
+    border:none;
+    border: 1px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    transition: all 0.3s;
+      cursor: pointer;
+
+  }
+  .submitButton:hover {
+    border-radius: 12px;
+    background-color: rgb(0, 205, 0);
+    /* background-color: rgb(184, 183, 182); */
+    color: white;
+    box-shadow: 
+      0 0 0 1px rgba(0, 0, 0, 0.05),
+      0 2px 4px rgba(0, 0, 0, 0.04),
+      0 12px 24px -4px rgba(0, 0, 0, 0.08);
+    transform: scale(1.2);
+  }
+  .submitButton:active{
+    opacity: 40%;
+      transform: scale(1);
+  }
+
+.col-small {
+  width: 90px;
+  max-width: 90px;
 }
 
-.submitButton{
-  color: rgb(0, 0, 0);
-  background-color: rgb(42, 235, 42);
-  border:none;
-  border: 1px solid black;
-  display: flex;
+.col-small input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+
+.right-section-remove-btn{
+  /* border : 1px transparent black; */
+  background-color: rgb(243, 255, 113);
+  border-radius: 9px;
+  padding: 5px;
+  box-shadow: 0 4px 9px -1px rgba(0, 0, 0, 0.1), 
+              0 2px 10px -2px rgba(0, 0, 0, 0.1);
+
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.right-section-remove-btn:hover{
+  /* border : 1px transparent black; */
+  background-color: rgb(243, 255, 113);
+  border: 1px solid green;
+  border-radius: 3px;
+  transform: scale(1.2);
+}
+
+.add-row-button{
+    background-color: rgb(118, 118, 118);
+  border-radius: 9px;
+  padding: 5px;
+  color: white;
+  box-shadow: 0 4px 9px -1px rgba(0, 0, 0, 0.1), 
+              0 2px 10px -2px rgba(0, 0, 0, 0.1);
+  transition: all 0.1s;
+  cursor: pointer;
+}
+
+.add-row-button:hover{
+  background-color: rgb(169, 169, 169);
+  /* transform: scale(1.1); */
+}
+.add-row-button:active{
+  opacity: 30%;
+  transform: scale(0.9);
+}
+
+
+
+
+.sherTable > table {
+  height: 100%;
+  width: 100%;
+  /* background-color: red; */
+}
+
+.sherTable {
+  width: 100%;
+  /* background-color: yellow; */
+}
+.right-section-container-div{
+  width: 73%;
+  height: 100%;
 }

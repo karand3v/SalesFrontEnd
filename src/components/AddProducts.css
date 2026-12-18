@@ -14,7 +14,7 @@
     /* width: 100%; */
     /* animation: formAimation 1.4s cubic-bezier(0.16, 1, 0.3, 1);  */
 } 
-
+/* add-product-button */
 .AddProductForm{
     display : flex;
     flex-direction : column;
@@ -54,6 +54,7 @@
     align-items: center;
     transition: all 1.3s;
     animation: formAimation 1.4s cubic-bezier(0.16, 1, 0.3, 1); 
+    margin-top: 10px;
 }   
 
 @keyframes formAimation {
@@ -98,12 +99,21 @@
     color: white;
     font-family: "Roboto";
     width: 7rem;
-    align-self: end;
-    margin-right: 11px;
+    align-self: start;
+    margin-left: 11px;
     border-radius: 4px;    
     min-height: 40px;
+    transition: all 0.3s;
 }
-
+.add-product-button:hover{
+    background-color: rgb(202, 255, 103);
+    color: black;
+    transform: scale(1.02);
+}   
+.add-product-button:active{
+    background-color: rgb(200, 255, 208);
+    opacity: 40%;
+}   
 .add-product-div{
     width: 100%;
     display: flex;
@@ -114,6 +124,7 @@
 
 .add-product-div > button:hover{
     cursor: pointer;
+    
 }
 
 .add-product-div > button{
@@ -127,4 +138,30 @@
 .AddProductForm > button {
     border: 1px solid black;
     border-radius: 10px;
+}
+
+.Save-product-button{
+    transition: all 0.2s;
+    background-color: white;
+      box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 12px 24px -4px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+}
+
+.Save-product-button:hover{
+    transform: scale(1.03);
+}
+.Save-product-button:active{
+    transform: scale(0.9);
+    opacity: 0%;
+}
+
+
+.header-top-name{    
+    text-align: center;
+    font-family: "Roboto";
+    font-weight: 300;
+    transition: all 0.3s;
 }

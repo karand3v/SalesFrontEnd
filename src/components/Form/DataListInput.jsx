@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
+import { useMemo, useState } from 'react';
 import "./DataListInput.css";
 import Select from "react-select";
 
 const DataListInput = ({ options, value, onChange }) => {
-    const data = options?.map((opt) => ({
-        value: opt,
-        label: opt,
-    })) ?? [];
+    const data = useMemo(
+        () => options?.map((opt) => ({ value: opt, label: opt })) ?? [],
+        [options]
+    );
 
     const selectedOption = data.find((item) => item.value === value) || null;
     // console.log(selectedOption );
@@ -17,7 +17,7 @@ const DataListInput = ({ options, value, onChange }) => {
         }
     };
 
-    const [isClearable] = useState(true);
+    const [isClearable] = useState(false);
     const [isSearchable] = useState(true);
     const [isDisabled] = useState(false);
     const [isLoading] = useState(false);

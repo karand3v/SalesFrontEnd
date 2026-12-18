@@ -30,10 +30,6 @@
             {
                 "value": "rush",
                 "label": "Rush Order"
-            },
-            {
-                "value": "Journal",
-                "label": "Journal Order"
             }
         ]
     }

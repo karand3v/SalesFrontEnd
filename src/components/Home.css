@@ -2,15 +2,20 @@
     display: flex;
     position: relative;
     width: 100%;
-    flex :1;
+    /* flex :1; */
     min-height: 0;
-    flex: 1;
+    /* flex: 1; */
     overflow: auto;
+    /* justify-content: center; */
+    /* align-items: center; */
+    /* background-color; */
 }
-
 
 .main-body{
     display:none;
+}
+.productCategory-Table{
+    width: 100%;
 }
 
 .option-class-button {
@@ -21,20 +26,31 @@
 
 .optionColumn-table > div {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
     gap: 10px;
 }
 
-.optionColumn-table > button {
+.optionColumn-table > div > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     height: 100%;
-    padding: 3px;
+    padding: 1px;
+    transition: all 0.3;
+}
+
+.optionColumn-table > div > button :hover {
+      /* transform: scaleX(1.2); */
+      cursor: pointer;
 }
 
 .home-list-container{
+    width: 98%;
     animation: rightToLeft 0.6s ease-out forwards;
+    padding: 3px;
 }
 
 .cancel-div{
@@ -96,4 +112,7 @@
         transform: translateX(0px);
         opacity: 1;
     }
+}
+.productCategory-Table{
+    width: 100%;
 }
